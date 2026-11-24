@@ -24,7 +24,7 @@ public class ScrimageTeleOp extends  LinearOpMode{
     private double intakePercentVelocity = 0.75;  // Change as needed
     private double transferPushPosition = 0.464; // Change as needed
     private double transferRestPosition = 0.7215; // Change as needed
-    private double amount = 0.0005;
+    private double amount = 0.005;
     private double position = transferRestPosition;
 
     @Override
@@ -143,10 +143,12 @@ public class ScrimageTeleOp extends  LinearOpMode{
 
             if(gamepad2.right_bumper){
                 position += amount;
+                transfer.setPosition(position);
             } else if(gamepad2.left_bumper){
                 position -= amount;
+                transfer.setPosition(position);
             }
-            transfer.setPosition(position);
+            //transfer.setPosition(position);
         }
     }
 }
