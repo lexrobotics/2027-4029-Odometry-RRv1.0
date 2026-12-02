@@ -1,7 +1,5 @@
 package org.firstinspires.ftc.teamcode.NonRRTesting;
 
-import androidx.annotation.NonNull;
-
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -9,16 +7,14 @@ import com.qualcomm.robotcore.hardware.Servo;
 @TeleOp
 public class ServoTest extends LinearOpMode{
 
-    Servo servo;
+    Servo testServo;
     double position = 0.0;
-    // start = 0.404, end
     double amount = 0.0005;
-    //0.7915, rest value
 
     @Override
     public void runOpMode() throws InterruptedException {
-        servo = hardwareMap.get(Servo.class, "transfer");
-        servo.setPosition(0.0);
+        testServo = hardwareMap.get(Servo.class, "testServo");
+        testServo.setPosition(0.0);
 
 
         waitForStart();
@@ -30,7 +26,7 @@ public class ServoTest extends LinearOpMode{
             }
 
 
-            servo.setPosition(position);
+            testServo.setPosition(position);
             telemetry.addData("Position", position);
             telemetry.update();
         }
