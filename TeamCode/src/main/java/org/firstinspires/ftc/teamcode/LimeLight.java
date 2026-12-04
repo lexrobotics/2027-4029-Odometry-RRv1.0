@@ -13,6 +13,22 @@ import java.util.List;
 public class LimeLight {
     private Limelight3A lime;
 
+    final private double Flength = 3.57;
+    final private double VertHOffset = 240;
+
+    final private double camHeight = 34.1 * 10;
+    final private double pollenHeight  = 71.1; //milimeters :D yikade sus hahahahha lol
+    final private double VertLOffset = 42;  //degrees
+
+    final private double VerticalFocalLength = 465.988794977; //pixels
+    final private double HorizontalFocalLength = 625.221375527; //pixels
+
+
+
+    final private double heightDif = pollenHeight - camHeight;
+    final private double theta = 2*Math.atan(VertHOffset/Flength); // AKA 172.504435778
+    final private double camDistance = (Flength * heightDif)/VertHOffset;
+
     private int pipe = 3;
     //pipe 0 = blue
     //pipe 1 = yellow
@@ -56,13 +72,13 @@ public class LimeLight {
 
                 double tx = test.getTx();
                 double ty = test.getTy();
-                double size = test.getTa();
+                double ta = test.getTa();
 
 
                 telemetry.addData("Pipline", pipe);
                 telemetry.addData("Tx", "%.2f", tx);
                 telemetry.addData("Ty", "%.2f", ty);
-                telemetry.addData("Size", "%.2f", size);
+                telemetry.addData("Ta (size)", "%.2f", ta);
 
                 // postive x - camera is to the right
 
@@ -79,6 +95,12 @@ public class LimeLight {
 
                 }
 
+                // 3D Color Detection
+                if(pipe == 0 || pipe == 2){ // True nectar size but in 2d (in inches squared):
+
+                } else if(pipe == 1){ // True pollen size but in 2d (in inches squared):
+// 2.8 and beyond - robot run forward and run intake
+                }
 
             } else if (pipe == 3) {
 
