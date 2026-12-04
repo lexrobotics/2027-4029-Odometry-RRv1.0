@@ -2,7 +2,6 @@ package org.firstinspires.ftc.teamcode.Auto;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
@@ -26,10 +25,8 @@ public class BaseAuto extends LinearOpMode {
         rightBack = hardwareMap.get(DcMotorEx.class, "rightBack"); // Right back motor
 
         // Reverses the necessary wheel motors so that they move in the same direction (forward when positive power is given)
-        //leftFront.setDirection(DcMotorSimple.Direction.REVERSE);
-        leftBack.setDirection(DcMotorSimple.Direction.REVERSE);
-        rightFront.setDirection(DcMotorSimple.Direction.REVERSE);
-        //rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
+        rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
+        leftFront.setDirection(DcMotorSimple.Direction.REVERSE);
 
 
         // Sets all the wheel motors to stop moving immediately instead of gently slowing down when the power is 0
@@ -52,13 +49,21 @@ public class BaseAuto extends LinearOpMode {
         waitForStart();
 
         // Drivetrain
+        // turning 45 deg to the right
+        leftFront.setVelocity(motorVelocity);
+        leftBack.setVelocity(motorVelocity);
+        rightFront.setVelocity(-motorVelocity);
+        rightBack.setVelocity(-motorVelocity);
+
+        sleep(600);
+
+        // going forward to loading zone
         leftFront.setVelocity(motorVelocity);
         leftBack.setVelocity(motorVelocity);
         rightFront.setVelocity(motorVelocity);
         rightBack.setVelocity(motorVelocity);
 
-        sleep(3000);
-
+        sleep(600);
         leftFront.setVelocity(0);
         leftBack.setVelocity(0);
         rightFront.setVelocity(0);

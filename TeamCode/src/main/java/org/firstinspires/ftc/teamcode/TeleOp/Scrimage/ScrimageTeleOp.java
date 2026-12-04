@@ -21,7 +21,7 @@ public class ScrimageTeleOp extends  LinearOpMode{
     private Servo transfer;
 
     private double outtakePercentVelocity = 1.0; // Change as needed
-    private double intakePercentVelocity = 0.4;  // Change as needed
+    private double intakePercentVelocity = 0.45;  // Change as needed
     private double transferRestPosition = 0.7215; // Change as needed
     private double amount = 0.01;
     private double position = transferRestPosition;
@@ -120,10 +120,6 @@ public class ScrimageTeleOp extends  LinearOpMode{
                 rightBack.setVelocity(motorVelocity * rightPower);
             }
 
-//            telemetry.addData("leftFront", leftFront);
-//            telemetry.addData("\nleftBack", leftBack);
-//            telemetry.addData("\nrightFront", rightFront);
-//            telemetry.addData("\nrightBack", rightBack); // Finish telemetry
               telemetry.addData("Position", position);
               telemetry.update();
 
@@ -141,6 +137,12 @@ public class ScrimageTeleOp extends  LinearOpMode{
                 intake.setPower(0);
             }
 
+            if(gamepad2.a){
+                intake.setPower(-intakePercentVelocity);
+            } else{
+                intake.setPower(0);
+            }
+
             if(gamepad2.right_bumper){
                 position += amount;
                 transfer.setPosition(position);
@@ -148,7 +150,6 @@ public class ScrimageTeleOp extends  LinearOpMode{
                 position -= amount;
                 transfer.setPosition(position);
             }
-            //transfer.setPosition(position);
         }
     }
 }
