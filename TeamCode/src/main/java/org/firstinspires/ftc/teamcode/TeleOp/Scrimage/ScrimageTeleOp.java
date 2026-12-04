@@ -20,11 +20,10 @@ public class ScrimageTeleOp extends  LinearOpMode{
     private DcMotor outtake;
     private Servo transfer;
 
-    private double outtakePercentVelocity = 0.5; // Change as needed
-    private double intakePercentVelocity = 0.75;  // Change as needed
-    private double transferPushPosition = 0.464; // Change as needed
+    private double outtakePercentVelocity = 1.0; // Change as needed
+    private double intakePercentVelocity = 0.4;  // Change as needed
     private double transferRestPosition = 0.7215; // Change as needed
-    private double amount = 0.005;
+    private double amount = 0.01;
     private double position = transferRestPosition;
 
     @Override
@@ -121,22 +120,23 @@ public class ScrimageTeleOp extends  LinearOpMode{
                 rightBack.setVelocity(motorVelocity * rightPower);
             }
 
-            telemetry.addData("leftFront", leftFront);
-            telemetry.addData("\nleftBack", leftBack);
-            telemetry.addData("\nrightFront", rightFront);
-            telemetry.addData("\nrightBack", rightBack); // Finish telemetry
-            telemetry.update();
+//            telemetry.addData("leftFront", leftFront);
+//            telemetry.addData("\nleftBack", leftBack);
+//            telemetry.addData("\nrightFront", rightFront);
+//            telemetry.addData("\nrightBack", rightBack); // Finish telemetry
+              telemetry.addData("Position", position);
+              telemetry.update();
 
             // Mechanisms
             if(gamepad2.right_trigger > 0.5){
-                outtake.setPower(1);
+                outtake.setPower(outtakePercentVelocity);
             } else {
                 outtake.setPower(0);
 
             }
 
             if(gamepad2.left_trigger > 0.5){
-                intake.setPower(1);
+                intake.setPower(intakePercentVelocity);
             } else {
                 intake.setPower(0);
             }
