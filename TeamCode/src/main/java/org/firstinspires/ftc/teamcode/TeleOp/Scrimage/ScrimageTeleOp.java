@@ -12,7 +12,7 @@ public class ScrimageTeleOp extends  LinearOpMode{
 
     // Drivetrain
     private DcMotorEx leftBack, rightBack, leftFront, rightFront;
-    private double motorVelocity = 2464.0/2;
+    private double motorVelocity = 1232.0; // Max velocity: 2464.0
     private boolean slowMode = false;
 
     //Mechanisms
@@ -20,11 +20,13 @@ public class ScrimageTeleOp extends  LinearOpMode{
     private DcMotor outtake;
     private Servo transfer;
 
-    private double outtakePercentVelocity = 1.0; // Change as needed
+    private double outtakePercentVelocity = .6; // Change as needed
     private double intakePercentVelocity = 0.45;  // Change as needed
     private double transferRestPosition = 0.7215; // Change as needed
     private double amount = 0.01;
-    private double position = transferRestPosition;
+    private double transferPosition = transferRestPosition;
+    private double transferUp = 0.3515;
+    private double transferDown = 0.7715;
 
     @Override
     public void runOpMode() throws  InterruptedException {
@@ -106,11 +108,11 @@ public class ScrimageTeleOp extends  LinearOpMode{
                 slowMode = false;
             }
             if(slowMode == true){ // Slow mode
-                leftFront.setVelocity(motorVelocity*leftPower/10);
-                leftBack.setVelocity(motorVelocity*leftPower/10);
+                leftFront.setVelocity(motorVelocity * leftPower / 10);
+                leftBack.setVelocity(motorVelocity * leftPower / 10);
 
-                rightFront.setVelocity(motorVelocity*rightPower/10);
-                rightBack.setVelocity(motorVelocity*rightPower/10);
+                rightFront.setVelocity(motorVelocity * rightPower / 10);
+                rightBack.setVelocity(motorVelocity * rightPower / 10);
             }
             else if(slowMode == false){ // Fast mode
                 leftFront.setVelocity(motorVelocity * leftPower);
@@ -119,9 +121,6 @@ public class ScrimageTeleOp extends  LinearOpMode{
                 rightFront.setVelocity(motorVelocity * rightPower);
                 rightBack.setVelocity(motorVelocity * rightPower);
             }
-
-              telemetry.addData("Position", position);
-              telemetry.update();
 
             // Mechanisms
             if(gamepad2.right_trigger > 0.5){
@@ -133,23 +132,24 @@ public class ScrimageTeleOp extends  LinearOpMode{
 
             if(gamepad2.left_trigger > 0.5){
                 intake.setPower(intakePercentVelocity);
-            } else {
-                intake.setPower(0);
-            }
-
-            if(gamepad2.a){
+            } else if(gamepad2.a){
                 intake.setPower(-intakePercentVelocity);
             } else{
                 intake.setPower(0);
             }
 
             if(gamepad2.right_bumper){
-                position += amount;
-                transfer.setPosition(position);
+                transferPosition += amount;
+                transferPosition = Math.min(transferDown, transferPosition);
+                transfer.setPosition(transferPosition);
             } else if(gamepad2.left_bumper){
-                position -= amount;
-                transfer.setPosition(position);
+                transferPosition -= amount;
+                transferPosition = Math.max(transferUp, transferPosition);
+                transfer.setPosition(transferPosition);
             }
+
+            telemetry.addData("Position", transferPosition);
+            telemetry.update();
         }
     }
 }
