@@ -16,12 +16,12 @@ public class ScrimageTeleOp extends  LinearOpMode{
     private boolean slowMode = false;
 
     //Mechanisms
-    private DcMotor intake;
     private DcMotor outtake;
+    private DcMotor intake;
     private Servo transfer;
 
     private double outtakePercentVelocity = .6; // Change as needed
-    private double intakePercentVelocity = 0.45;  // Change as needed
+    private double intakePercentVelocity = 1.0;  // Change as needed
     private double transferRestPosition = 0.7215; // Change as needed
     private double amount = 0.01;
     private double transferPosition = transferRestPosition;
@@ -71,7 +71,7 @@ public class ScrimageTeleOp extends  LinearOpMode{
         outtake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         intake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
-        transfer.setPosition(transferRestPosition);
+        transfer.setPosition(transferPosition);
 
         telemetry.addLine("Initialized!");
 
