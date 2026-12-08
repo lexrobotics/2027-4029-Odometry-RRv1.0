@@ -11,7 +11,6 @@ public class GTADrive extends  LinearOpMode{
 
     private DcMotorEx leftBack, rightBack, leftFront, rightFront;
     private double motorVelocity = 2464.0/2;
-    private CRServo AmoolyaAwesomeServo;
     private boolean[] driveMode = {false, false};
 
     @Override

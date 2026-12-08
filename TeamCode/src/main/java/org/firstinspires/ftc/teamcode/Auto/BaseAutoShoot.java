@@ -7,15 +7,12 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 
-@Autonomous(name = "BaseAutoShoot", group = "TankDrive")
+@Autonomous(name = "BaseAutoRightSide", group = "TankDrive")
 public class BaseAutoShoot extends LinearOpMode {
-
-    // Drivetrain
 
     //Mechanisms
     private DcMotor outtake;
     private Servo transfer;
-
     private double outtakePercentVelocity = .56; // Change as needed
     private double transferRestPosition = 0.7215; // Change as needed
     private double amount = 0.01;

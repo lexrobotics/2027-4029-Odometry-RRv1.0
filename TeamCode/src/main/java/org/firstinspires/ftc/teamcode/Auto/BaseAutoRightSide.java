@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 
 @Autonomous(name = "BaseAutoShoot_Park", group = "TankDrive")
-public class BaseAutoShoot_Park extends LinearOpMode {
+public class BaseAutoRightSide extends LinearOpMode {
 
     // Drivetrain
     private DcMotorEx leftBack, rightBack, leftFront, rightFront;
@@ -85,6 +85,7 @@ public class BaseAutoShoot_Park extends LinearOpMode {
         outtake.setPower(0);
 
         // Drivetrain
+
 
         //Turning
         leftFront.setVelocity(-motorVelocity);
