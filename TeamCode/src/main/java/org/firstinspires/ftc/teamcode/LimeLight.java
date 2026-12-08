@@ -14,6 +14,7 @@ public class LimeLight {
     private Limelight3A lime;
 
     //final private double Flength = 3.57;
+
     final private double VertHOffset = 240;
 
     final private double camHeight = 34.1 * 10;
@@ -23,7 +24,7 @@ public class LimeLight {
     final private double VerticalFocalLength = 465.988794977; //pixels
     final private double HorizontalFocalLength = 625.221375527; //pixels
 
-    //sus
+
 
 
     final private double heightDif = Math.abs(camHeight - pollenHeight);
