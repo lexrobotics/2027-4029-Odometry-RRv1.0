@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Auto.BaseCode;
+package org.firstinspires.ftc.teamcode.Auto.OGBaseCode;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
