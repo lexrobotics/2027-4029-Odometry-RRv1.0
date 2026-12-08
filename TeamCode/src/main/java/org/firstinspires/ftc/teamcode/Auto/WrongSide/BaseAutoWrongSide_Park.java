@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Auto;
+package org.firstinspires.ftc.teamcode.Auto.WrongSide;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -7,8 +7,8 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 
-@Autonomous(name = "BaseAutoWrongSide", group = "TankDrive")
-public class BaseAutoWrongSide extends LinearOpMode {
+@Autonomous(name = "BaseAutoWrongSide_Park", group = "TankDrive")
+public class BaseAutoWrongSide_Park extends LinearOpMode {
 
     // Drivetrain
     private DcMotorEx leftBack, rightBack, leftFront, rightFront;
@@ -60,23 +60,27 @@ public class BaseAutoWrongSide extends LinearOpMode {
 
         waitForStart();
 
-        // Drivetrain
-        // going forward to the other side
+        //Drivetrain
+        //Turning
+        leftFront.setVelocity(motorVelocity);
+        leftBack.setVelocity(motorVelocity);
+
+        rightFront.setVelocity(-motorVelocity);
+        rightBack.setVelocity(-motorVelocity);
+
+        sleep(600); //Test and find the correct number
+
+        //Aiming for park
         leftFront.setVelocity(motorVelocity);
         leftBack.setVelocity(motorVelocity);
         rightFront.setVelocity(motorVelocity);
         rightBack.setVelocity(motorVelocity);
 
-        sleep(3000);
+        sleep(600); //Test and find the correct number
 
         leftFront.setVelocity(0);
         leftBack.setVelocity(0);
         rightFront.setVelocity(0);
         rightBack.setVelocity(0);
-
-        //turn 180 deg to face the hive
-        leftFront()
-        // Mechanisms
-
     }
 }

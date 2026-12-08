@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Auto;
+package org.firstinspires.ftc.teamcode.Auto.WrongSide;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -7,17 +7,16 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 
-@Autonomous(name = "BaseAutoShoot_Park", group = "TankDrive")
-public class BaseAutoRightSide extends LinearOpMode {
+@Autonomous(name = "BaseAutoWrongSide_Shoot_Park", group = "TankDrive")
+public class BaseAutoWrongSide_Shoot_Park extends LinearOpMode {
 
     // Drivetrain
     private DcMotorEx leftBack, rightBack, leftFront, rightFront;
-    private double motorVelocity = 1232.0; // Max velocity: 2464.0
+    private double motorVelocity = 2464.0/2;
 
     //Mechanisms
     private DcMotor outtake;
     private Servo transfer;
-
     private double outtakePercentVelocity = .56; // Change as needed
     private double transferRestPosition = 0.7215; // Change as needed
     private double amount = 0.01;
@@ -28,6 +27,7 @@ public class BaseAutoRightSide extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
         // Drivetrain
+        // The config and variable names are set to match Roadrunner's defaults
         leftFront = hardwareMap.get(DcMotorEx.class, "leftFront"); // Left front motor
         leftBack = hardwareMap.get(DcMotorEx.class, "leftBack"); // Left back motor
         rightFront = hardwareMap.get(DcMotorEx.class, "rightFront"); // Right front motor
@@ -60,10 +60,12 @@ public class BaseAutoRightSide extends LinearOpMode {
 
         waitForStart();
 
-        // Mechanisms
+        // Mechanisms: wait and then shoot
+        sleep(7000);
+
         outtake.setPower(outtakePercentVelocity);
 
-        sleep(300);
+        sleep(500);
 
         for(int i=0; i<5; i++){
             while (transferPosition > transferUp) {
@@ -84,27 +86,27 @@ public class BaseAutoRightSide extends LinearOpMode {
 
         outtake.setPower(0);
 
-        // Drivetrain
-
-
+        //Drivetrain
         //Turning
-        leftFront.setVelocity(-motorVelocity);
-        leftBack.setVelocity(-motorVelocity);
-
-        rightFront.setVelocity(motorVelocity);
-        rightBack.setVelocity(motorVelocity);
-
-        sleep(300); // test to confirm the turning time
-
-        //Aiming for parking
         leftFront.setVelocity(motorVelocity);
         leftBack.setVelocity(motorVelocity);
 
+        rightFront.setVelocity(-motorVelocity);
+        rightBack.setVelocity(-motorVelocity);
+
+        sleep(600); //Test and find the correct number
+
+        //Aiming for park
+        leftFront.setVelocity(motorVelocity);
+        leftBack.setVelocity(motorVelocity);
         rightFront.setVelocity(motorVelocity);
         rightBack.setVelocity(motorVelocity);
 
-        sleep(2000); // test to confirm the travel time
+        sleep(600); //Test and find the correct number
 
-
+        leftFront.setVelocity(0);
+        leftBack.setVelocity(0);
+        rightFront.setVelocity(0);
+        rightBack.setVelocity(0);
     }
 }
