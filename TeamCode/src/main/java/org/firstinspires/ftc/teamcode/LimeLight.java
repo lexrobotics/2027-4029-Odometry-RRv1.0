@@ -13,11 +13,11 @@ import java.util.List;
 public class LimeLight {
     private Limelight3A lime;
 
-    final private double Flength = 3.57;
+    //final private double Flength = 3.57;
     final private double VertHOffset = 240;
 
     final private double camHeight = 34.1 * 10;
-    final private double pollenHeight  = 71.1; //milimeters :D yikade sus hahahahha lol
+    final private double pollenHeight  = 71.1/2; //milimeters :D yikade sus hahahahha lol
     final private double VertLOffset = 42;  //degrees
 
     final private double VerticalFocalLength = 465.988794977; //pixels
@@ -25,10 +25,12 @@ public class LimeLight {
 
 
 
-    final private double heightDif = pollenHeight - camHeight;
-    final private double theta = 2*Math.atan(VertHOffset/Flength); // AKA 172.504435778
-    final private double camDistance = (Flength * heightDif)/VertHOffset;
 
+    final private double heightDif = Math.abs(camHeight - pollenHeight);
+    final private double theta = 2*Math.atan(VertHOffset/VerticalFocalLength); // AKA 172.504435778
+    final private double camDistance = (VerticalFocalLength * heightDif)/VertHOffset;
+
+    private double px, py;
     private int pipe = 3;
     //pipe 0 = blue
     //pipe 1 = yellow
@@ -38,6 +40,8 @@ public class LimeLight {
 //    public Limelight(int pipeline){
 //        pipe = pipeline;
 //    }
+
+
 
     private HardwareMap hardwareMap;
     private Telemetry telemetry;
@@ -68,8 +72,6 @@ public class LimeLight {
                 telemetry.addLine("color detected");
 
 
-
-
                 double tx = test.getTx();
                 double ty = test.getTy();
                 double ta = test.getTa();
@@ -79,6 +81,14 @@ public class LimeLight {
                 telemetry.addData("Tx", "%.2f", tx);
                 telemetry.addData("Ty", "%.2f", ty);
                 telemetry.addData("Ta (size)", "%.2f", ta);
+
+
+                px = ((Math.tan(Math.toRadians(tx))/Math.tan(Math.toRadians(54.5/2)))+1)*480/2;
+                py = (1-(Math.tan(Math.toRadians(ty))/Math.tan(Math.toRadians(42/2))))*640/2;
+
+                telemetry.addData("This is the px: ", "%.2f", px);
+                telemetry.addData("This is the py: ", "%.2f", py);
+
 
                 // postive x - camera is to the right
 
@@ -98,11 +108,13 @@ public class LimeLight {
                 // 3D Color Detection
                 if(pipe == 0 || pipe == 2){ // True nectar size but in 2d (in inches squared):
 
-                } else if(pipe == 1){ // True pollen size but in 2d (in inches squared):
+                }
+                else if(pipe == 1){ // True pollen size but in 2d (in inches squared):
 // 2.8 and beyond - robot run forward and run intake
                 }
 
-            } else if (pipe == 3) {
+            }
+            else if (pipe == 3) {
 
                 List<LLResultTypes.FiducialResult> tags =
                         test.getFiducialResults();
@@ -134,7 +146,8 @@ public class LimeLight {
 
                     if (pose == null ) {
                         telemetry.addLine("3d position in null");
-                    } else {
+                    }
+                    else {
 
                         telemetry.addData("pose", pose);
 
@@ -150,7 +163,6 @@ public class LimeLight {
                         telemetry.addData("CameraY", "%.2f", cameraY);
                         telemetry.addData("CameraZ", "%.2f", cameraZ);
                         telemetry.addData("\nPosition print: ", position);
-
 
 
 
