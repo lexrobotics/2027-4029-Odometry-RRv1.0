@@ -28,8 +28,8 @@ public class LimeLight {
 
 
     final private double heightDif = Math.abs(camHeight - pollenHeight);
-    final private double theta = 2*Math.atan(VertHOffset/VerticalFocalLength); // AKA 172.504435778
-    final private double camDistance = (VerticalFocalLength * heightDif)/VertHOffset;
+    final private double theta; //= 2*Math.atan(VertHOffset/VerticalFocalLength); // AKA 172.504435778
+    final private double camDistance = (VerticalFocalLength * heightDif)/VertHOffset;// calculates the horizontal distance from the camera to the 
 
     private double px, py;
     private int pipe = 3;
@@ -93,26 +93,15 @@ public class LimeLight {
 
                 // postive x - camera is to the right
 
-                int idealY = 69;
-                int idealX = 420;
-
-                while (ty > idealY + 5 || ty < idealY - 5) {
-                    //move up or dor smth maybe
-                    break;
-                }
-                while (tx > idealX + 15 || tx < idealX - 15) {
-                    //move left  or right or  smth maybe
-                    break;
-
-                }
 
                 // 3D Color Detection
-                if(pipe == 0 || pipe == 2){ // True nectar size but in 2d (in inches squared):
+                if(pipe == 1 ){ // True nectar size but in 2d (in inches squared):
+
+                     2*Math.atan(VertHOffset/VerticalFocalLength) = theta;
+                     telemetry.addData("angle", theta);
 
                 }
-                else if(pipe == 1){ // True pollen size but in 2d (in inches squared):
-// 2.8 and beyond - robot run forward and run intake
-                }
+
 
             }
             else if (pipe == 3) {
