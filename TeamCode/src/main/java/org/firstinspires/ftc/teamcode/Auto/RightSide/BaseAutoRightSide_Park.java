@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 
-@Autonomous(name = "BaseAutoShoot_Park", group = "TankDrive")
+@Autonomous(name = "BaseAutoRightSide_Park", group = "TankDrive")
 public class BaseAutoRightSide_Park extends LinearOpMode {
 
     // Drivetrain
@@ -34,8 +34,8 @@ public class BaseAutoRightSide_Park extends LinearOpMode {
         rightBack = hardwareMap.get(DcMotorEx.class, "rightBack"); // Right back motor
 
         // Reverses the necessary wheel motors so that they move in the same direction (forward when positive power is given)
-        rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
-        leftFront.setDirection(DcMotorSimple.Direction.REVERSE);
+        rightFront.setDirection(DcMotorSimple.Direction.REVERSE);
+        leftBack.setDirection(DcMotorSimple.Direction.REVERSE);
 
 
         // Sets all the wheel motors to stop moving immediately instead of gently slowing down when the power is 0

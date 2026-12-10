@@ -38,10 +38,8 @@ public class ScrimageTeleOp extends  LinearOpMode{
         rightBack = hardwareMap.get(DcMotorEx.class, "rightBack"); // Right back motor
 
         // Reverses the necessary wheel motors so that they move in the same direction (forward when positive power is given
-        //leftFront.setDirection(DcMotorSimple.Direction.REVERSE);
-        leftBack.setDirection(DcMotorSimple.Direction.REVERSE);
-        rightFront.setDirection(DcMotorSimple.Direction.REVERSE);
-        //rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
+        leftFront.setDirection(DcMotorSimple.Direction.REVERSE);
+        rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
 
 
         // Sets all the wheel motors to stop moving immediately instead of gently slowing down when the power is 0
@@ -62,7 +60,7 @@ public class ScrimageTeleOp extends  LinearOpMode{
         transfer = hardwareMap.get(Servo.class, "transfer");
 
         //outtake.setDirection(DcMotorSimple.Direction.REVERSE);  // if applicable
-        intake.setDirection(DcMotorSimple.Direction.REVERSE);   // if applicable
+        //intake.setDirection(DcMotorSimple.Direction.REVERSE);   // if applicable
         //transfer.setDirection(Servo.Direction.REVERSE;          // if applicable
 
         outtake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -150,6 +148,12 @@ public class ScrimageTeleOp extends  LinearOpMode{
 
             telemetry.addData("Position", transferPosition);
             telemetry.update();
+
+            telemetry.addData("Motor Type",leftFront.getMotorType().getName());
+            telemetry.addData("Orientation", leftFront.getMotorType().getOrientation());
+            telemetry.addData("Direction", leftFront.getDirection());
+            telemetry.update();
         }
+
     }
 }

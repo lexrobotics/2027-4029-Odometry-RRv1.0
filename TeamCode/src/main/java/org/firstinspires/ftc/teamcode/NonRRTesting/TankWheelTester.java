@@ -32,8 +32,8 @@ public class TankWheelTester extends  LinearOpMode{
         rightFront = hardwareMap.get(DcMotor.class, "rightFront"); // Right front motor
         rightBack = hardwareMap.get(DcMotor.class, "rightBack"); // Right back motor
 
-        rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
         rightFront.setDirection(DcMotorSimple.Direction.REVERSE);
+        leftBack.setDirection(DcMotorSimple.Direction.REVERSE);
 
         telemetry.addData("Its the Tank Drive Wheel Tester!", "Initialized! Lets do this!");
 
