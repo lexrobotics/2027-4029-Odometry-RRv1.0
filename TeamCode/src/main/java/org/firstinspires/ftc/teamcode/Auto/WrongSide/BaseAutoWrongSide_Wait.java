@@ -7,8 +7,8 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 
-@Autonomous(name = "BaseAutoWrongSide", group = "TankDrive")
-public class BaseAutoWrongSide extends LinearOpMode {
+@Autonomous(name = "BaseAutoWrongSide_Wait", group = "TankDrive")
+public class BaseAutoWrongSide_Wait extends LinearOpMode {
 
     // Drivetrain
     private DcMotorEx leftBack, rightBack, leftFront, rightFront;

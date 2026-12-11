@@ -12,7 +12,7 @@ public class BaseAutoWrongSide_Park extends LinearOpMode {
 
     // Drivetrain
     private DcMotorEx leftBack, rightBack, leftFront, rightFront;
-    private double motorVelocity = 2464.0/2;
+    private double motorVelocity = 2464.0;
 
     //Mechanisms
     private DcMotor outtake;
@@ -61,22 +61,13 @@ public class BaseAutoWrongSide_Park extends LinearOpMode {
         waitForStart();
 
         //Drivetrain
-        //Turning
-        leftFront.setVelocity(motorVelocity);
-        leftBack.setVelocity(motorVelocity);
-
-        rightFront.setVelocity(-motorVelocity);
-        rightBack.setVelocity(-motorVelocity);
-
-        sleep(600); //Test and find the correct number
-
         //Aiming for park
         leftFront.setVelocity(motorVelocity);
         leftBack.setVelocity(motorVelocity);
         rightFront.setVelocity(motorVelocity);
         rightBack.setVelocity(motorVelocity);
 
-        sleep(600); //Test and find the correct number
+        sleep(300); //Test and find the correct number
 
         leftFront.setVelocity(0);
         leftBack.setVelocity(0);

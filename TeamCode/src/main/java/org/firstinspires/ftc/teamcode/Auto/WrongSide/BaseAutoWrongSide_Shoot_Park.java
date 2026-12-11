@@ -17,7 +17,7 @@ public class BaseAutoWrongSide_Shoot_Park extends LinearOpMode {
     //Mechanisms
     private DcMotor outtake;
     private Servo transfer;
-    private double outtakePercentVelocity = .67; // Change as needed
+    private double outtakePercentVelocity = .64; // Change as needed
     private double transferRestPosition = 0.7215; // Change as needed
     private double amount = 0.01;
     private double transferPosition = transferRestPosition;
@@ -65,7 +65,7 @@ public class BaseAutoWrongSide_Shoot_Park extends LinearOpMode {
 
         outtake.setPower(outtakePercentVelocity);
 
-        sleep(500);
+        sleep(300);
 
         for(int i=0; i<5; i++){
             while (transferPosition > transferUp) {
@@ -94,7 +94,7 @@ public class BaseAutoWrongSide_Shoot_Park extends LinearOpMode {
         rightFront.setVelocity(-motorVelocity);
         rightBack.setVelocity(-motorVelocity);
 
-        sleep(600); //Test and find the correct number
+        sleep(550); //Test and find the correct number
 
         //Aiming for park
         leftFront.setVelocity(motorVelocity);
@@ -102,7 +102,7 @@ public class BaseAutoWrongSide_Shoot_Park extends LinearOpMode {
         rightFront.setVelocity(motorVelocity);
         rightBack.setVelocity(motorVelocity);
 
-        sleep(600); //Test and find the correct number
+        sleep(800); //Test and find the correct number
 
         leftFront.setVelocity(0);
         leftBack.setVelocity(0);

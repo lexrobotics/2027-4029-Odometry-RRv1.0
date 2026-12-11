@@ -60,29 +60,29 @@ public class BaseAutoRightSide extends LinearOpMode {
 
         waitForStart();
 
-        // Mechanisms
-        outtake.setPower(outtakePercentVelocity);
+         //Mechanisms
+         outtake.setPower(outtakePercentVelocity);
 
-        sleep(300);
+         sleep(300);
 
-        for(int i=0; i<5; i++){
-            while (transferPosition > transferUp) {
-                transferPosition -= amount;
-                transfer.setPosition(transferPosition);
-            }
+         for(int i=0; i<5; i++){
+             while (transferPosition > transferUp) {
+                 transferPosition -= amount;
+                 transfer.setPosition(transferPosition);
+             }
 
-            sleep(300);
+             sleep(200);
 
-            while (transferPosition < transferDown) {
-                transferPosition += amount;
-                transfer.setPosition(transferPosition);
-            }
+             while (transferPosition < transferDown) {
+                 transferPosition += amount;
+                 transfer.setPosition(transferPosition);
+             }
 
-            sleep(600);
-        }
-        sleep(300);
+             sleep(600);
+         }
+         sleep(300);
 
-        outtake.setPower(0);
+         outtake.setPower(0);
 
 
     }
