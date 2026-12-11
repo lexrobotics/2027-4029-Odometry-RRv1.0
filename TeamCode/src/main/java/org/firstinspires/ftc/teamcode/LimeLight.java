@@ -27,9 +27,9 @@ public class LimeLight {
 
 
 
-    final private double heightDif = Math.abs(camHeight - pollenHeight);
-    final private double theta; //= 2*Math.atan(VertHOffset/VerticalFocalLength); // AKA 172.504435778
-    final private double camDistance = (VerticalFocalLength * heightDif)/VertHOffset;// calculates the horizontal distance from the camera to the 
+
+    //final private double theta = 2*Math.atan(VertHOffset*heightDif/VerticalFocalLength); // AKA 172.504435778
+   // final private double camDistance = (VerticalFocalLength * heightDif)/VertHOffset;// calculates the horizontal distance from the camera to the
 
     private double px, py;
     private int pipe = 3;
@@ -93,12 +93,59 @@ public class LimeLight {
 
                 // postive x - camera is to the right
 
+                final double originX = 320;
+                final double originY = 240;
 
                 // 3D Color Detection
                 if(pipe == 1 ){ // True nectar size but in 2d (in inches squared):
 
-                     2*Math.atan(VertHOffset/VerticalFocalLength) = theta;
-                     telemetry.addData("angle", theta);
+                    double heightDif = Math.abs(camHeight - pollenHeight);
+
+                    double camDistance = (VerticalFocalLength * heightDif)/ VertHOffset;
+
+                    double horizontalOffset = px - originX;
+                    double verticalOffset = py - originY;
+
+
+                    double physicalX = (horizontalOffset * camDistance)/ HorizontalFocalLength;
+                    double physicalY = camDistance;
+
+                    double xInches = physicalX / 25.4;
+                    double yInches = physicalY / 25.4;
+
+                    telemetry.addData("Pixel X", "%.2f", px);
+                    telemetry.addData("Pixel Y", "%.2f", py);
+
+                    telemetry.addData("Distance (mm)", "%.2f", camDistance);
+                    telemetry.addData("Distance (in)", "%.2f", camDistance / 25.4);
+
+                    telemetry.addData("Height Difference (mm)",
+                            "%.2f", heightDif);
+
+                    telemetry.addData("Vertical Offset (px)",
+                            "%.2f", verticalOffset);
+
+                    telemetry.addData("Horizontal Offset (px)",
+                            "%.2f", horizontalOffset);
+
+                    telemetry.addData("Distance (mm)",
+                            "%.2f", camDistance);
+
+                    telemetry.addData("Distance (in)",
+                            "%.2f", yInches);
+
+                    telemetry.addData("Physical X (mm)",
+                            "%.2f", physicalX);
+
+                    telemetry.addData("Physical Y (mm)",
+                            "%.2f", physicalY);
+
+                    telemetry.addData("Physical X (in)",
+                            "%.2f", xInches);
+
+                    telemetry.addData("Physical Y (in)",
+                            "%.2f", yInches);
+
 
                 }
 
