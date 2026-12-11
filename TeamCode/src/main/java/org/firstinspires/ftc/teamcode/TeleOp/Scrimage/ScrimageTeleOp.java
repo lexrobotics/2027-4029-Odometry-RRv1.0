@@ -20,7 +20,7 @@ public class ScrimageTeleOp extends  LinearOpMode{
     private DcMotor intake;
     private Servo transfer;
 
-    private double outtakePercentVelocity = .6; // Change as needed
+    private double outtakePercentVelocity = .67; // Change as needed
     private double intakePercentVelocity = 0.7;  // Change as needed
     private double transferRestPosition = 0.7215; // Change as needed
     private double amount = 0.01;

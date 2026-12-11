@@ -17,7 +17,7 @@ public class BaseAutoWrongSide extends LinearOpMode {
     //Mechanisms
     private DcMotor outtake;
     private Servo transfer;
-    private double outtakePercentVelocity = .56; // Change as needed
+    private double outtakePercentVelocity = .67; // Change as needed
     private double transferRestPosition = 0.7215; // Change as needed
     private double amount = 0.01;
     private double transferPosition = transferRestPosition;
