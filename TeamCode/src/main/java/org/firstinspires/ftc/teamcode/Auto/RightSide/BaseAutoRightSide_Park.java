@@ -18,7 +18,7 @@ public class BaseAutoRightSide_Park extends LinearOpMode {
     private DcMotor outtake;
     private Servo transfer;
 
-    private double outtakePercentVelocity = .67; // Change as needed
+    private double outtakePercentVelocity = 0.63; // Change as needed
     private double transferRestPosition = 0.7215; // Change as needed
     private double amount = 0.01;
     private double transferPosition = transferRestPosition;
@@ -60,12 +60,25 @@ public class BaseAutoRightSide_Park extends LinearOpMode {
 
         waitForStart();
 
-        // Mechanisms
+        //DriveTrain
+        leftFront.setVelocity(motorVelocity);
+        leftBack.setVelocity(motorVelocity);
+        rightFront.setVelocity(motorVelocity);
+        rightBack.setVelocity(motorVelocity);
+
+        sleep(200);
+
+        leftFront.setVelocity(0);
+        leftBack.setVelocity(0);
+        rightFront.setVelocity(0);
+        rightBack.setVelocity(0);
+
+        //Mechanisms
         outtake.setPower(outtakePercentVelocity);
 
         sleep(300);
 
-        for(int i=0; i<5; i++){
+        for (int i = 0; i < 5; i++) {
             while (transferPosition > transferUp) {
                 transferPosition -= amount;
                 transfer.setPosition(transferPosition);
@@ -84,29 +97,41 @@ public class BaseAutoRightSide_Park extends LinearOpMode {
 
         outtake.setPower(0);
 
-        // Drivetrain
-        //Turning
+
+        //DriveTrain
+        //turning
         leftFront.setVelocity(-motorVelocity);
         leftBack.setVelocity(-motorVelocity);
-
         rightFront.setVelocity(motorVelocity);
         rightBack.setVelocity(motorVelocity);
 
-        sleep(300); // test to confirm the turning time
+        sleep(400);
 
-        //Aiming for parking
         leftFront.setVelocity(motorVelocity);
         leftBack.setVelocity(motorVelocity);
-
         rightFront.setVelocity(motorVelocity);
         rightBack.setVelocity(motorVelocity);
 
-        sleep(2000); // test to confirm the travel time
+        sleep(300);
+
+        leftFront.setVelocity(motorVelocity);
+        leftBack.setVelocity(motorVelocity);
+        rightFront.setVelocity(-motorVelocity);
+        rightBack.setVelocity(-motorVelocity);
+
+        sleep(250);
+
+        leftFront.setVelocity(motorVelocity);
+        leftBack.setVelocity(motorVelocity);
+        rightFront.setVelocity(motorVelocity);
+        rightBack.setVelocity(motorVelocity);
+
+        sleep(1300);
 
         leftFront.setVelocity(0);
         leftBack.setVelocity(0);
         rightFront.setVelocity(0);
         rightBack.setVelocity(0);
-
     }
+
 }

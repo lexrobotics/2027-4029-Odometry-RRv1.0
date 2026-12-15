@@ -18,7 +18,7 @@ public class BaseAutoRightSide extends LinearOpMode {
     private DcMotor outtake;
     private Servo transfer;
 
-    private double outtakePercentVelocity = 0.67; // Change as needed
+    private double outtakePercentVelocity = 0.63; // Change as needed
     private double transferRestPosition = 0.7215; // Change as needed
     private double amount = 0.01;
     private double transferPosition = transferRestPosition;
@@ -60,6 +60,19 @@ public class BaseAutoRightSide extends LinearOpMode {
 
         waitForStart();
 
+         //DriveTrain
+         leftFront.setVelocity(motorVelocity);
+         leftBack.setVelocity(motorVelocity);
+         rightFront.setVelocity(motorVelocity);
+         rightBack.setVelocity(motorVelocity);
+
+         sleep(200);
+
+         leftFront.setVelocity(0);
+         leftBack.setVelocity(0);
+         rightFront.setVelocity(0);
+         rightBack.setVelocity(0);
+
          //Mechanisms
          outtake.setPower(outtakePercentVelocity);
 
@@ -83,7 +96,6 @@ public class BaseAutoRightSide extends LinearOpMode {
          sleep(300);
 
          outtake.setPower(0);
-
 
     }
 }
