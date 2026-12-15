@@ -10,6 +10,9 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
 import java.util.List;
 
+//IF YOURE ON MAC AND NEED TO CONNECT TO WIFI...Surina! Then heres the wireless connection command
+// "/Users/surina/Downloads/platform-tools/adb connect 192.168.43.1:5555"
+
 public class LimeLight {
     private Limelight3A lime;
 
