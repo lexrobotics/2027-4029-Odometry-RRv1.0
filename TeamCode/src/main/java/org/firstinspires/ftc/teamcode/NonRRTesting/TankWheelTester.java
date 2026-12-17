@@ -18,7 +18,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 //step 3.
 //        if it says "connect to 192.168.43.1:5555" then u did it correctly
 
-@TeleOp(name = "TankMan)", group = "Test")
+@TeleOp(name = "TankMan", group = "Test")
 public class TankWheelTester extends  LinearOpMode{
 
     private DcMotor leftBack, rightBack, leftFront, rightFront;
