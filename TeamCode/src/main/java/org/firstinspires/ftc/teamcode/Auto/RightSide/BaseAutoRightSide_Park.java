@@ -78,7 +78,7 @@ public class BaseAutoRightSide_Park extends LinearOpMode {
 
         sleep(300);
 
-        for (int i = 0; i < 5; i++) {
+        for(int i=0; i<5; i++){
             while (transferPosition > transferUp) {
                 transferPosition -= amount;
                 transfer.setPosition(transferPosition);
@@ -97,7 +97,6 @@ public class BaseAutoRightSide_Park extends LinearOpMode {
 
         outtake.setPower(0);
 
-
         //DriveTrain
         //turning
         leftFront.setVelocity(-motorVelocity);
@@ -105,7 +104,7 @@ public class BaseAutoRightSide_Park extends LinearOpMode {
         rightFront.setVelocity(motorVelocity);
         rightBack.setVelocity(motorVelocity);
 
-        sleep(400);
+        sleep(350);
 
         leftFront.setVelocity(motorVelocity);
         leftBack.setVelocity(motorVelocity);
@@ -126,7 +125,7 @@ public class BaseAutoRightSide_Park extends LinearOpMode {
         rightFront.setVelocity(motorVelocity);
         rightBack.setVelocity(motorVelocity);
 
-        sleep(1300);
+        sleep(1750);
 
         leftFront.setVelocity(0);
         leftBack.setVelocity(0);
