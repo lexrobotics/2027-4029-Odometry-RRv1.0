@@ -20,7 +20,7 @@ public class LimeLight {
 
     final private double VertHOffset = 240;
 
-    final private double camHeight = 34.1 * 10;
+    final private double camHeight = 25.35 * 10;
     final private double pollenHeight  = 71.1/2; //milimeters :D yikade sus hahahahha lol
     final private double VertLOffset = 42;  //degrees
 
@@ -37,7 +37,7 @@ public class LimeLight {
    // final private double camDistance = (VerticalFocalLength * heightDif)/VertHOffset;// calculates the horizontal distance from the camera to the
 
     private double px, py;
-    private int pipe = 3;
+    private int pipe = 1;
     //pipe 0 = blue
     //pipe 1 = yellow
     //pipe 2 = red
@@ -46,6 +46,7 @@ public class LimeLight {
 //    public Limelight(int pipeline){
 //        pipe = pipeline;
 //    }
+
 
 
 
@@ -74,13 +75,22 @@ public class LimeLight {
 
         if (test != null && test.isValid()) {
 
-            if (pipe == 0 || pipe == 1 || pipe == 2) {
+            if (pipe == 1){
                 telemetry.addLine("color detected");
+
 
 
                 double tx = test.getTx();
                 double ty = test.getTy();
                 double ta = test.getTa();
+
+                if(ty<0){
+                    ty*=-1;
+                }
+
+                double acualLength = camHeight-pollenHeight/Math.tan(Math.toRadians(46+ ty));
+
+                telemetry.addData("acual leenth", acualLength);
 
 
                 telemetry.addData("Pipline", pipe);
