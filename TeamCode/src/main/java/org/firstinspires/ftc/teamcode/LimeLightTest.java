@@ -11,15 +11,15 @@ public class LimeLightTest extends LinearOpMode {
     private LimeLight limeLight = new LimeLight(telemetry);
     private Servo cameraServo;
 
-    private double cameraPosUp = 0.243;
-    private double cameraPosDown = 0.0;
+    private double cameraPosUp = 0.564;
+    private double cameraPosDown = 0.243;
 
     @Override
     public void runOpMode() throws InterruptedException {
         limeLight.init(hardwareMap);
 
         cameraServo = hardwareMap.get(Servo.class, "cameraServo");
-        cameraServo.setPosition(cameraPosUp);
+        cameraServo.setPosition(cameraPosDown);
 
         waitForStart();
         while(opModeIsActive()){
