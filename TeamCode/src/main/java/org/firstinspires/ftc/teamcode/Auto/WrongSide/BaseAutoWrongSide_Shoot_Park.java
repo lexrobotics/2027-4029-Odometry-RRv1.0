@@ -17,8 +17,11 @@ public class BaseAutoWrongSide_Shoot_Park extends LinearOpMode {
     //Mechanisms
     private DcMotor outtake;
     private Servo transfer;
-    private double outtakePercentVelocity = .64; // Change as needed
+    private DcMotor intake;
+
+    private double outtakePercentVelocity = .63; // Change as needed
     private double transferRestPosition = 0.7215; // Change as needed
+    private double intakePercentVelocity = 0.63;  // Change as needed
     private double amount = 0.01;
     private double transferPosition = transferRestPosition;
     private double transferUp = 0.3515;
@@ -44,6 +47,7 @@ public class BaseAutoWrongSide_Shoot_Park extends LinearOpMode {
         rightFront.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
         rightBack.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
 
+
         //
         leftFront.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         leftBack.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
@@ -53,21 +57,50 @@ public class BaseAutoWrongSide_Shoot_Park extends LinearOpMode {
         // Mechanisms
         outtake = hardwareMap.get(DcMotor.class, "outtake");
         transfer = hardwareMap.get(Servo.class, "transfer");
+        intake = hardwareMap.get(DcMotor.class, "intake");
+
+        //outtake.setDirection(DcMotorSimple.Direction.REVERSE);  // if applicable
+        //intake.setDirection(DcMotorSimple.Direction.REVERSE);   // if applicable
+        //transfer.setDirection(Servo.Direction.REVERSE;          // if applicable
+
         outtake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
         outtake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        intake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
         telemetry.addLine("Initialized!");
 
         waitForStart();
 
         // Mechanisms: wait and then shoot
-        sleep(7000);
+        sleep(10000);
 
         outtake.setPower(outtakePercentVelocity);
 
         sleep(300);
 
+        leftFront.setVelocity(motorVelocity);
+        leftBack.setVelocity(motorVelocity);
+        rightFront.setVelocity(motorVelocity);
+        rightBack.setVelocity(motorVelocity);
+
+        sleep(200);
+
+        leftFront.setVelocity(0);
+        leftBack.setVelocity(0);
+        rightFront.setVelocity(0);
+        rightBack.setVelocity(0);
+
         for(int i=0; i<5; i++){
+
+            if (i==4) {
+                intake.setPower(intakePercentVelocity);
+                sleep(600);
+                intake.setPower(0);
+                sleep(600);
+            }
+
             while (transferPosition > transferUp) {
                 transferPosition -= amount;
                 transfer.setPosition(transferPosition);
@@ -94,7 +127,7 @@ public class BaseAutoWrongSide_Shoot_Park extends LinearOpMode {
         rightFront.setVelocity(-motorVelocity);
         rightBack.setVelocity(-motorVelocity);
 
-        sleep(550); //Test and find the correct number
+        sleep(400); //Test and find the correct number
 
         //Aiming for park
         leftFront.setVelocity(motorVelocity);
@@ -102,7 +135,7 @@ public class BaseAutoWrongSide_Shoot_Park extends LinearOpMode {
         rightFront.setVelocity(motorVelocity);
         rightBack.setVelocity(motorVelocity);
 
-        sleep(800); //Test and find the correct number
+        sleep(900); //Test and find the correct number
 
         leftFront.setVelocity(0);
         leftBack.setVelocity(0);

@@ -17,9 +17,11 @@ public class BaseAutoRightSide_Park extends LinearOpMode {
     //Mechanisms
     private DcMotor outtake;
     private Servo transfer;
+    private DcMotor intake;
 
     private double outtakePercentVelocity = 0.63; // Change as needed
     private double transferRestPosition = 0.7215; // Change as needed
+    private double intakePercentVelocity = 0.63;  // Change as needed
     private double amount = 0.01;
     private double transferPosition = transferRestPosition;
     private double transferUp = 0.3515;
@@ -44,17 +46,29 @@ public class BaseAutoRightSide_Park extends LinearOpMode {
         rightFront.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
         rightBack.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
 
+
         //
         leftFront.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         leftBack.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         rightFront.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         rightBack.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
 
+
+
         // Mechanisms
         outtake = hardwareMap.get(DcMotor.class, "outtake");
         transfer = hardwareMap.get(Servo.class, "transfer");
+        intake = hardwareMap.get(DcMotor.class, "intake");
+
+        //outtake.setDirection(DcMotorSimple.Direction.REVERSE);  // if applicable
+        //intake.setDirection(DcMotorSimple.Direction.REVERSE);   // if applicable
+        //transfer.setDirection(Servo.Direction.REVERSE;          // if applicable
+
         outtake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
         outtake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        intake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
         telemetry.addLine("Initialized!");
 
@@ -79,6 +93,14 @@ public class BaseAutoRightSide_Park extends LinearOpMode {
         sleep(300);
 
         for(int i=0; i<5; i++){
+
+            if (i==4) {
+                intake.setPower(intakePercentVelocity);
+                sleep(600);
+                intake.setPower(0);
+                sleep(600);
+            }
+
             while (transferPosition > transferUp) {
                 transferPosition -= amount;
                 transfer.setPosition(transferPosition);
@@ -104,7 +126,7 @@ public class BaseAutoRightSide_Park extends LinearOpMode {
         rightFront.setVelocity(motorVelocity);
         rightBack.setVelocity(motorVelocity);
 
-        sleep(350);
+        sleep(360);
 
         leftFront.setVelocity(motorVelocity);
         leftBack.setVelocity(motorVelocity);
@@ -125,7 +147,7 @@ public class BaseAutoRightSide_Park extends LinearOpMode {
         rightFront.setVelocity(motorVelocity);
         rightBack.setVelocity(motorVelocity);
 
-        sleep(1750);
+        sleep(1900);
 
         leftFront.setVelocity(0);
         leftBack.setVelocity(0);
