@@ -12,7 +12,7 @@ public class BaseAutoWrongSide_Shoot_Park extends LinearOpMode {
 
     // Drivetrain
     private DcMotorEx leftBack, rightBack, leftFront, rightFront;
-    private double motorVelocity = 2464.0/2;
+    private double motorVelocity = 2464.0;
 
     //Mechanisms
     private DcMotor outtake;
@@ -20,12 +20,12 @@ public class BaseAutoWrongSide_Shoot_Park extends LinearOpMode {
     private DcMotor intake;
 
     private double outtakePercentVelocity = .63; // Change as needed
-    private double transferRestPosition = 0.7215; // Change as needed
-    private double intakePercentVelocity = 0.63;  // Change as needed
+    private double transferRestPosition = 0.543; // Change as needed
+    private double intakePercentVelocity = 0.67;  // Change as needed
     private double amount = 0.01;
     private double transferPosition = transferRestPosition;
-    private double transferUp = 0.3515;
-    private double transferDown = 0.7715;
+    private double transferUp = 0.2185;
+    private double transferDown = 0.543;
 
     @Override
     public void runOpMode() throws InterruptedException {
@@ -74,7 +74,7 @@ public class BaseAutoWrongSide_Shoot_Park extends LinearOpMode {
         waitForStart();
 
         // Mechanisms: wait and then shoot
-        sleep(10000);
+        sleep(13000);
 
         outtake.setPower(outtakePercentVelocity);
 

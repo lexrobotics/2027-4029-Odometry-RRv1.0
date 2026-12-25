@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.TeleOp.Scrimage;
+package org.firstinspires.ftc.teamcode.TeleOp.Qual2;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -7,12 +7,12 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
-@TeleOp(name = "ScrimageTeleOp", group = "TankDrive")
-public class ScrimageTeleOp extends  LinearOpMode{
+@TeleOp(name = "Qual2TeleOp", group = "TankDrive")
+public class Qual2Teleop extends  LinearOpMode{
 
     // Drivetrain
     private DcMotorEx leftBack, rightBack, leftFront, rightFront;
-    private double motorVelocity = 1232.0; // Max velocity: 2464.0
+    private double motorVelocity = 2464.0; // Max velocity: 2464.0
     private boolean slowMode = false;
 
     //Mechanisms
@@ -20,13 +20,13 @@ public class ScrimageTeleOp extends  LinearOpMode{
     private DcMotor intake;
     private Servo transfer;
 
-    private double outtakePercentVelocity = .63; // Change as needed
-    private double intakePercentVelocity = 0.63;  // Change as needed
-    private double transferRestPosition = 0.7215; // Change as needed
+    private double outtakePercentVelocity = 0.63; // Change as needed
+    private double intakePercentVelocity = 0.63;  // Change as needed original: 0.63
+    private double transferRestPosition = 0.543; // Change as needed
     private double amount = 0.01;
     private double transferPosition = transferRestPosition;
-    private double transferUp = 0.3515;
-    private double transferDown = 0.7715;
+    private double transferUp = 0.2185;
+    private double transferDown = 0.543;
 
     @Override
     public void runOpMode() throws  InterruptedException {

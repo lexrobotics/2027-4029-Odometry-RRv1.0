@@ -12,7 +12,7 @@ public class BaseAutoRightSide_Park extends LinearOpMode {
 
     // Drivetrain
     private DcMotorEx leftBack, rightBack, leftFront, rightFront;
-    private double motorVelocity = 1232.0; // Max velocity: 2464.0
+    private double motorVelocity = 2464.0; // Max velocity: 2464.0
 
     //Mechanisms
     private DcMotor outtake;
@@ -20,12 +20,12 @@ public class BaseAutoRightSide_Park extends LinearOpMode {
     private DcMotor intake;
 
     private double outtakePercentVelocity = 0.63; // Change as needed
-    private double transferRestPosition = 0.7215; // Change as needed
-    private double intakePercentVelocity = 0.63;  // Change as needed
+    private double transferRestPosition = 0.543; // Change as needed
+    private double intakePercentVelocity = 0.67;  // Change as needed
     private double amount = 0.01;
     private double transferPosition = transferRestPosition;
-    private double transferUp = 0.3515;
-    private double transferDown = 0.7715;
+    private double transferUp = 0.2185;
+    private double transferDown = 0.543;
 
     @Override
     public void runOpMode() throws InterruptedException {
@@ -126,14 +126,14 @@ public class BaseAutoRightSide_Park extends LinearOpMode {
         rightFront.setVelocity(motorVelocity);
         rightBack.setVelocity(motorVelocity);
 
-        sleep(360);
+        sleep(370);
 
         leftFront.setVelocity(motorVelocity);
         leftBack.setVelocity(motorVelocity);
         rightFront.setVelocity(motorVelocity);
         rightBack.setVelocity(motorVelocity);
 
-        sleep(300);
+        sleep(400);
 
         leftFront.setVelocity(motorVelocity);
         leftBack.setVelocity(motorVelocity);
@@ -147,7 +147,7 @@ public class BaseAutoRightSide_Park extends LinearOpMode {
         rightFront.setVelocity(motorVelocity);
         rightBack.setVelocity(motorVelocity);
 
-        sleep(1900);
+        sleep(1950);
 
         leftFront.setVelocity(0);
         leftBack.setVelocity(0);
