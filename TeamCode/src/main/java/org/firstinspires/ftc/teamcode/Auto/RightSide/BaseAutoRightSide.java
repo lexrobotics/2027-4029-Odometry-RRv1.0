@@ -12,7 +12,7 @@ public class BaseAutoRightSide extends LinearOpMode {
 
     // Drivetrain
     private DcMotorEx leftBack, rightBack, leftFront, rightFront;
-    private double motorVelocity = 1232.0; // Max velocity: 2464.0
+    private double motorVelocity = 2464.0; // Max velocity: 2464.0
 
     //Mechanisms
     private DcMotor outtake;

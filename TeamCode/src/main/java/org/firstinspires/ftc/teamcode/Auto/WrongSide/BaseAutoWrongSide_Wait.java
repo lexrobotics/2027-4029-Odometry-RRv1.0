@@ -12,7 +12,7 @@ public class BaseAutoWrongSide_Wait extends LinearOpMode {
 
     // Drivetrain
     private DcMotorEx leftBack, rightBack, leftFront, rightFront;
-    private double motorVelocity = 2464.0/2;
+    private double motorVelocity = 2464.0;
 
     //Mechanisms
     private DcMotor outtake;
