@@ -10,7 +10,7 @@ import com.qualcomm.robotcore.hardware.CRServo;
 public class GTADrive extends  LinearOpMode{
 
     private DcMotorEx leftBack, rightBack, leftFront, rightFront;
-    private double motorVelocity = 2464.0/2;
+    private double motorVelocity = 2464.0;
     private boolean[] driveMode = {false, false};
 
     @Override
