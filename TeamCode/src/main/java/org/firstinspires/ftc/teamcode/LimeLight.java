@@ -160,8 +160,6 @@ public class LimeLight {
 
                     telemetry.addData("Physical Y (in)",
                             "%.2f", yInches);
-
-
                 }
 
 
