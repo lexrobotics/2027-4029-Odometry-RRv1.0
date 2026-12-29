@@ -15,7 +15,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 @Config
 public class OTOSLocalizer implements Localizer {
     public static class Params {
-        public double angularScalar = 0.9915;
+        public double angularScalar = 1; //0.9015 0.9022 0.9976 0.9989 0.
         public double linearScalar = 1;
 
         // Note: units are in inches(x, y) and radians (h)
