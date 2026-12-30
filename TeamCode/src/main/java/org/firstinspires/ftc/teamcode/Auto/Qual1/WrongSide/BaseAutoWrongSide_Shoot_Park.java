@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Auto.RightSide;
+package org.firstinspires.ftc.teamcode.Auto.Qual1.WrongSide;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -7,19 +7,20 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 
-@Autonomous(name = "BaseAutoRightSide_Park", group = "TankDrive")
-public class BaseAutoRightSide_Park extends LinearOpMode {
+// THIS IS AN OUTDATE FILE AND SHOULD NOT BE USED AS A LEARNING EXAMPLE
+@Autonomous(name = "BaseAutoWrongSide_Shoot_Park", group = "TankDrive")
+public class BaseAutoWrongSide_Shoot_Park extends LinearOpMode {
 
     // Drivetrain
     private DcMotorEx leftBack, rightBack, leftFront, rightFront;
-    private double motorVelocity = 2464.0; // Max velocity: 2464.0
+    private double motorVelocity = 2464.0;
 
     //Mechanisms
     private DcMotor outtake;
     private Servo transfer;
     private DcMotor intake;
 
-    private double outtakePercentVelocity = 0.63; // Change as needed
+    private double outtakePercentVelocity = .63; // Change as needed
     private double transferRestPosition = 0.543; // Change as needed
     private double intakePercentVelocity = 0.67;  // Change as needed
     private double amount = 0.01;
@@ -30,6 +31,7 @@ public class BaseAutoRightSide_Park extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
         // Drivetrain
+        // The config and variable names are set to match Roadrunner's defaults
         leftFront = hardwareMap.get(DcMotorEx.class, "leftFront"); // Left front motor
         leftBack = hardwareMap.get(DcMotorEx.class, "leftBack"); // Left back motor
         rightFront = hardwareMap.get(DcMotorEx.class, "rightFront"); // Right front motor
@@ -53,8 +55,6 @@ public class BaseAutoRightSide_Park extends LinearOpMode {
         rightFront.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         rightBack.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
 
-
-
         // Mechanisms
         outtake = hardwareMap.get(DcMotor.class, "outtake");
         transfer = hardwareMap.get(Servo.class, "transfer");
@@ -74,7 +74,13 @@ public class BaseAutoRightSide_Park extends LinearOpMode {
 
         waitForStart();
 
-        //DriveTrain
+        // Mechanisms: wait and then shoot
+        sleep(13000);
+
+        outtake.setPower(outtakePercentVelocity);
+
+        sleep(300);
+
         leftFront.setVelocity(motorVelocity);
         leftBack.setVelocity(motorVelocity);
         rightFront.setVelocity(motorVelocity);
@@ -86,11 +92,6 @@ public class BaseAutoRightSide_Park extends LinearOpMode {
         leftBack.setVelocity(0);
         rightFront.setVelocity(0);
         rightBack.setVelocity(0);
-
-        //Mechanisms
-        outtake.setPower(outtakePercentVelocity);
-
-        sleep(300);
 
         for(int i=0; i<5; i++){
 
@@ -119,40 +120,27 @@ public class BaseAutoRightSide_Park extends LinearOpMode {
 
         outtake.setPower(0);
 
-        //DriveTrain
-        //turning
-        leftFront.setVelocity(-motorVelocity);
-        leftBack.setVelocity(-motorVelocity);
-        rightFront.setVelocity(motorVelocity);
-        rightBack.setVelocity(motorVelocity);
-
-        sleep(370);
-
+        //Drivetrain
+        //Turning
         leftFront.setVelocity(motorVelocity);
         leftBack.setVelocity(motorVelocity);
-        rightFront.setVelocity(motorVelocity);
-        rightBack.setVelocity(motorVelocity);
 
-        sleep(400);
-
-        leftFront.setVelocity(motorVelocity);
-        leftBack.setVelocity(motorVelocity);
         rightFront.setVelocity(-motorVelocity);
         rightBack.setVelocity(-motorVelocity);
 
-        sleep(250);
+        sleep(400); //Test and find the correct number
 
+        //Aiming for park
         leftFront.setVelocity(motorVelocity);
         leftBack.setVelocity(motorVelocity);
         rightFront.setVelocity(motorVelocity);
         rightBack.setVelocity(motorVelocity);
 
-        sleep(1950);
+        sleep(900); //Test and find the correct number
 
         leftFront.setVelocity(0);
         leftBack.setVelocity(0);
         rightFront.setVelocity(0);
         rightBack.setVelocity(0);
     }
-
 }

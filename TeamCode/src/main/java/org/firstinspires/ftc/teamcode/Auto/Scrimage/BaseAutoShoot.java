@@ -1,10 +1,11 @@
-package org.firstinspires.ftc.teamcode.Auto.OGBaseCode;
+package org.firstinspires.ftc.teamcode.Auto.Scrimage;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 
+// THIS IS AN OUTDATE FILE AND SHOULD NOT BE USED AS A LEARNING EXAMPLE
 @Autonomous(name = "BaseAutoShoot", group = "TankDrive")
 public class BaseAutoShoot extends LinearOpMode {
 

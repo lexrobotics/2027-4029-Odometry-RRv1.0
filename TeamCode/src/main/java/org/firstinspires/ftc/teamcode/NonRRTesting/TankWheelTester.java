@@ -3,7 +3,6 @@ package org.firstinspires.ftc.teamcode.NonRRTesting;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 //
 //C:\Users\[YOUR LAPTOP USERNAME]\[Folder u put the sdk file in]\platform-tools-latest-windows\platform-tools\adb connect 192.168.43.1:5555
 //EXAMPLE;   C:\Users\Super\Downloads\platform-tools-latest-windows\platform-tools\adb connect 192.168.43.1:5555
@@ -19,7 +18,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 //        if it says "connect to 192.168.43.1:5555" then u did it correctly
 
 @TeleOp(name = "TankMan", group = "Test")
-public class TankWheelTester extends  LinearOpMode{
+public class TankWheelTester extends LinearOpMode {
 
     private DcMotor leftBack, rightBack, leftFront, rightFront;
     private double motorPower = 0.75;
@@ -32,8 +31,12 @@ public class TankWheelTester extends  LinearOpMode{
         rightFront = hardwareMap.get(DcMotor.class, "rightFront"); // Right front motor
         rightBack = hardwareMap.get(DcMotor.class, "rightBack"); // Right back motor
 
-        rightFront.setDirection(DcMotorSimple.Direction.REVERSE);
-        leftBack.setDirection(DcMotorSimple.Direction.REVERSE);
+        // Reverses the necessary wheel motors so that they move in the same direction (forward when positive power is given)
+        // Comment and uncomment as necessary
+        leftFront.setDirection(DcMotor.Direction.REVERSE);
+        //leftBack.setDirection(DcMotor.Direction.REVERSE);
+        //rightFront.setDirection(DcMotor.Direction.REVERSE);
+        rightBack.setDirection(DcMotor.Direction.REVERSE);
 
         telemetry.addData("Its the Tank Drive Wheel Tester!", "Initialized! Lets do this!");
 

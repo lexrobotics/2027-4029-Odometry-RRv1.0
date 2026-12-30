@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.CRServo;
 
+// THIS IS A TEST FILE AND SHOULD NOT BE USED AS A LEARNING EXAMPLE
 @TeleOp(name = "GTA drive", group = "TankDrive")
 public class GTADrive extends  LinearOpMode{
 

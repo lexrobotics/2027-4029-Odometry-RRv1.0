@@ -1,19 +1,29 @@
-package org.firstinspires.ftc.teamcode.Auto.OGBaseCode;
+package org.firstinspires.ftc.teamcode.Auto.Qual1.WrongSide;
 
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.qualcomm.robotcore.hardware.Servo;
 
-@Autonomous(name = "BaseAuto", group = "TankDrive")
-public class BaseAuto extends LinearOpMode {
+// THIS IS AN OUTDATE FILE AND SHOULD NOT BE USED AS A LEARNING EXAMPLE
+@Autonomous(name = "BaseAutoWrongSide_Park", group = "TankDrive")
+public class BaseAutoWrongSide_Park extends LinearOpMode {
 
     // Drivetrain
     private DcMotorEx leftBack, rightBack, leftFront, rightFront;
     private double motorVelocity = 2464.0;
 
-//    //Mechanisms
-
+    //Mechanisms
+    private DcMotor outtake;
+    private Servo transfer;
+    private double outtakePercentVelocity = .63; // Change as needed
+    private double transferRestPosition = 0.7215; // Change as needed
+    private double amount = 0.01;
+    private double transferPosition = transferRestPosition;
+    private double transferUp = 0.3515;
+    private double transferDown = 0.7715;
 
     @Override
     public void runOpMode() throws InterruptedException {
@@ -41,35 +51,28 @@ public class BaseAuto extends LinearOpMode {
         rightFront.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         rightBack.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
 
-//        // Mechanisms
-
+        // Mechanisms
+        outtake = hardwareMap.get(DcMotor.class, "outtake");
+        transfer = hardwareMap.get(Servo.class, "transfer");
+        outtake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        outtake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
         telemetry.addLine("Initialized!");
 
         waitForStart();
 
-        // Drivetrain
-        // turning 45 deg to the right
-        leftFront.setVelocity(motorVelocity);
-        leftBack.setVelocity(motorVelocity);
-        rightFront.setVelocity(-motorVelocity);
-        rightBack.setVelocity(-motorVelocity);
-
-        sleep(600);
-
-        // going forward to loading zone
+        //Drivetrain
+        //Aiming for park
         leftFront.setVelocity(motorVelocity);
         leftBack.setVelocity(motorVelocity);
         rightFront.setVelocity(motorVelocity);
         rightBack.setVelocity(motorVelocity);
 
-        sleep(600);
+        sleep(300); //Test and find the correct number
+
         leftFront.setVelocity(0);
         leftBack.setVelocity(0);
         rightFront.setVelocity(0);
         rightBack.setVelocity(0);
-
-//      // Mechanisms
-
     }
 }

@@ -9,22 +9,20 @@ public class ServoTest extends LinearOpMode{
 
     Servo testServo;
     double position = 0.0;
-    double amount = 0.0005;
+    double servoShiftAmount = 0.0005;
 
     @Override
     public void runOpMode() throws InterruptedException {
         testServo = hardwareMap.get(Servo.class, "testServo");
         testServo.setPosition(0.0);
 
-
         waitForStart();
         while(opModeIsActive()) {
             if (position < 1.0 && gamepad2.right_bumper) {
-                position += amount;
+                position += servoShiftAmount;
             } else if (position > 0.0 && gamepad2.left_bumper) {
-                position -= amount;
+                position -= servoShiftAmount;
             }
-
 
             testServo.setPosition(position);
             telemetry.addData("Position", position);

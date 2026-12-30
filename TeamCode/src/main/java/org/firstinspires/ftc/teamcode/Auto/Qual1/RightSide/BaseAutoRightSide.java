@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Auto.RightSide;
+package org.firstinspires.ftc.teamcode.Auto.Qual1.RightSide;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 
+// THIS IS AN OUTDATE FILE AND SHOULD NOT BE USED AS A LEARNING EXAMPLE
 @Autonomous(name = "BaseAutoRightSide", group = "TankDrive")
 public class BaseAutoRightSide extends LinearOpMode {
 

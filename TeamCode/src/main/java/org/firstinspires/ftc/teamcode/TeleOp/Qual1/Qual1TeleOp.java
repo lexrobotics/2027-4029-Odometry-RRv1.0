@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.TeleOp.Qual2;
+package org.firstinspires.ftc.teamcode.TeleOp.Qual1;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -7,8 +7,9 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
-@TeleOp(name = "Qual2TeleOp", group = "TankDrive")
-public class Qual2Teleop extends  LinearOpMode{
+// THIS IS AN OUTDATE FILE AND SHOULD NOT BE USED AS A LEARNING EXAMPLE
+@TeleOp(name = "Qual1TeleOp", group = "TankDrive")
+public class Qual1TeleOp extends  LinearOpMode{
 
     // Drivetrain
     private DcMotorEx leftBack, rightBack, leftFront, rightFront;
