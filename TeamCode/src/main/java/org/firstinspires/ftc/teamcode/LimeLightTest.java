@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 @TeleOp
 public class LimeLightTest extends LinearOpMode {
 
-    private LimeLight limeLight = new LimeLight(telemetry);
+    private FunkyApril limeLight = new FunkyApril(telemetry);
     private Servo cameraServo;
 
     private double cameraPosUp = 0.564;
